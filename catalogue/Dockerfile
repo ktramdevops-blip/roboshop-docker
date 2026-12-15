@@ -8,7 +8,7 @@ COPY package.json ./
 COPY *.js ./
 
 RUN npm install
-
-ENV MONGO_URL="mongodb://mongodb:27017/catalogue" # get this url drwas92 git 
+# get this url drwas92 git 
+ENV MONGO_URL="mongodb://mongodb:27017/catalogue" 
 
 CMD ["node", "server.js"]
