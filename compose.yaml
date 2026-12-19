@@ -14,7 +14,7 @@ services:
 
   user:
     image: user:1.0.0
-    build: ./user
+    build: ./USER
     container_name: user
     depends_on:
       - redis
