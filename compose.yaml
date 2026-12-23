@@ -14,7 +14,7 @@ services:
 
   user:
     image: user:1.0.0
-    build: ./USER
+    build: ./user
     container_name: user
     depends_on:
       - redis
@@ -23,6 +23,7 @@ services:
   redis:
     image: redis:7.4.12
     container_name: redis
+
   cart:
     build: ./cart
     image: cart:1.0.0
@@ -34,6 +35,13 @@ services:
       REDIS_HOST: "redis"
       CATALOGUE_HOST: "catalogue"
       CATALOGUE_PORT: "8080"
+
+  mysql:
+    build: ./mysql
+    image: mysql:1.0.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "Roboshop@1"
 
 networks:
   default:
