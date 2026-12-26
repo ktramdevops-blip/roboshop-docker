@@ -1,15 +1,14 @@
-FROM node:24.23.0
-
-EXPOSE 8080
+FROM maven:3.10.2-eclipse-temurin-25
 
 WORKDIR /app
 
-COPY package.json ./
-COPY *.js ./
+COPY pom.xml .
+COPY src ./src
 
-RUN npm install
-# get this url drwas92 git 
-ENV MONGO_URL="mongodb://mongodb:27017/users" \ 
-    REDIS_URL="redis://redis:6379"
+RUN mvn clean package
 
-CMD ["node", "server.js"]
+RUN mv target/shipping.jar shipping.jar
+
+EXPOSE 8080
+
+CMD ["java", "-jar", "shipping.jar"]
