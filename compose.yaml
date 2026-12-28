@@ -61,7 +61,7 @@ services:
     container_name: rabbotmq
     RBBIMQ_DEFAULT_PASS: roboshop123
   payment:
-      image:payment: 1.0.0
+      image: payment:1.0.0
       container_name: payment
       build: ./payment
 
