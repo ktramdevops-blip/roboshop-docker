@@ -63,7 +63,7 @@ services:
   payment:
       image:payment: 1.0.0
       container_name: payment
-      bild: ./payment
+      build: ./payment
 
       environment: 
         CART_HOST: "cart"
