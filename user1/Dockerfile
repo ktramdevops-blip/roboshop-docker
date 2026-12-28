@@ -1,14 +1,8 @@
-FROM maven:3.10.2-eclipse-temurin-25
+FROM node:24.23.0
+EXPOSE  8080
+WORKDIR  /app
+COPY package.json ./
+COPY *.js ./
+RUN npm install
+CMD ["node","server.js"]
 
-WORKDIR /app
-
-COPY pom.xml .
-COPY src ./src
-
-RUN mvn clean package
-
-RUN mv target/shipping.jar shipping.jar
-
-EXPOSE 8080
-
-CMD ["java", "-jar", "shipping.jar"]
