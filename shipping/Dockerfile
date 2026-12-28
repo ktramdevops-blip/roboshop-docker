@@ -5,7 +5,7 @@ WORKDIR /app
 
 EXPOSE 8080
 
-COPY pom.xml .
+COPY ./pom.xml ./
 COPY src ./src
 
 RUN mvn clean package
