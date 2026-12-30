@@ -84,7 +84,7 @@ services:
     ports: 
       - "80:80"
     container_name: frontend
-    build: ./frontend
+    build: ./Frontend
     depends_on:
       - catalogue
       - user
