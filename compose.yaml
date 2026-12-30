@@ -80,7 +80,7 @@ services:
        - rabbitmq 
 
   frontend:
-    image: frontend:1.0.0
+    image: frontend:1.26
     ports: 
       - "80:80"
     container_name: frontend
